@@ -4,6 +4,10 @@
 
 [Android 应用与演示](https://github.com/wohuishuo/xingluo/releases/tag/v1.2.0) · [书域早期 Android 代码](https://github.com/wohuishuo/br-reader-app) · [书域早期 Java 问答代码](https://github.com/wohuishuo/br-ai-service) · [课程团队项目](https://github.com/wohuishuo/user-center-team-project)
 
+## Maven/JDK 构建排查与开发上手
+
+我在个人 Java 21／Spring Boot 项目中使用 Maven 管理后端模块，并配合 PostgreSQL 开发和验证 API。独立构建样品在同一份 Java 源码上复现缺失依赖，再通过 POM 恢复 Maven Central 依赖、统一主类配置并生成独立 JAR。用 Maven 3.9.9 和 JDK 21 在 Windows 与禁网 Linux 容器复跑，验证 `mvn clean package exec:java` 和 `java -jar`。生成 Java 17 字节码。样品用 AI 辅助实现和验证，范围是本地构建排查。
+
 ## 书域阅读器 · Android、后端、原文问答
 
 我想做一个这样的阅读器：断网也能继续读，回来能找到刚才看的地方；问 AI 时，先看到支撑答案的原书段落。
@@ -61,3 +65,7 @@
 Computer science student at Beijing Institute of Technology. I build Java backends, Android apps and applied AI tools. In my personal projects, I define the requirements, make design decisions and verify the results, using AI tools to help implement changes.
 
 See the [Xingluo release and demo](https://github.com/wohuishuo/xingluo/releases/tag/v1.2.0), the [early BookRealm Q&A implementation](https://github.com/wohuishuo/br-ai-service), and the [team-built account system](https://github.com/wohuishuo/user-center-team-project). The charts describe five public repository snapshots, not my personal contribution totals.
+
+### Maven / JDK build troubleshooting
+
+I use Maven in a personal Java 21 and Spring Boot project with PostgreSQL. A separate AI-assisted build sample reproduces a missing dependency, fixes the POM to resolve dependencies from Maven Central, and configures a single main class for Maven execution and a standalone JAR. It targets Java 17 bytecode. I verified `mvn clean package exec:java` and `java -jar` with Maven 3.9.9 and JDK 21 on Windows and in a network-disabled Linux container.
