@@ -31,7 +31,20 @@
 | [**user-center-team-project**](https://github.com/wohuishuo/user-center-team-project) | **全栈账户中心参考实现 + 工程书**：JWT 无状态鉴权、RBAC、Redis 缓存、Docker Compose 一键全栈与 VitePress 在线工程书 | Java 21, Spring Boot 3.3, React 19, MySQL 8, Redis 7 | [在线工程书](https://wohuishuo.github.io/user-center-team-project/) |
 | [**spring-android-reading-demo**](https://github.com/wohuishuo/spring-android-reading-demo) | **Spring Boot 多服务 + Android 阅读器教学归档**：整合早期 5 个服务端/移动端示例、RabbitMQ 事件流、Grounded RAG 原文问答与 PRD/ADR 文档 | Spring Boot 3, Kotlin Compose, RabbitMQ, RAG | [Archived Demo](https://github.com/wohuishuo/spring-android-reading-demo#readme) |
 
-> 另有多项在研/竞赛与大型应用仓库处于私有状态（本科毕业设计科研平台、全栈跨端阅读平台主仓、UCup/昇腾算法优化仓等），下文均按实测口径交代核心工程结果与验证边界。公开仓库代码与提交统计见 [metrics.md](metrics.md)。
+---
+
+## 🔬 科研、算法与私有旗舰项目（Research, Algorithms & Private Flagships）
+
+> 以下仓库当前为 `Private`（含毕业设计在研仓、竞赛复盘仓与大型应用主仓，链接已预留，视阶段逐步整理开源；公开仓库统计见 [metrics.md](metrics.md)）。
+
+| 仓库（预留链接） | 状态 | 方向与核心内容 | 技术栈与实测规模 |
+|---|---|---|---|
+| [**evo-code-harness**](https://github.com/wohuishuo/evo-code-harness) | `Private` | **本科毕业设计科研平台**：无标准答案流式代码生成双库自进化，**Arena 1 → Arena 22** 迭代至 **Evo-Unified** 六轴正交算子代数，附学术进化树 v6（1,625 节点/3,511 边）、跨谱系关系图（1,300 节点/1,816 边）与全宇宙图谱 | Python, vLLM, Lean 4 (`0 sorry`), Docker/cgroup · `50.5k` 核心代码 · **84,630 实机 GPU 轨迹** |
+| [**arena-self-evolver**](https://github.com/wohuishuo/arena-self-evolver) | `Private` | **FPOE v2.0 自主算法自进化引擎**：三同层智能库 ($C \times T \times F$)、F-检验残差光谱断层扫描、三层盲测 AOE-EM、14 臂双域受控矩阵与八大经典工程守卫 | Python, C++, HTML · `17.7k` 行 · `46/46` pytest · `F-01..F-07` 全绿 |
+| [**ucup-2026-winter-qaia-ldpc**](https://github.com/wohuishuo/ucup-2026-winter-qaia-ldpc) | `Private` | **UCup 2026 LDPC/16-QAM 求解与形式化证明**：非受限边腔体算法探索达 **`2,453,920`**（赛中长期前 4 区间），严格合规纯 $O(N)$ 四算子路线达 **`~2,250,000` 级**（`~2,256,574`），含 12 类工程陷阱复盘与演化树工作台 | C++20 AVX2/FMA, **Lean 4 (`142` 文件 / `1,028` 定理 `0 sorry`)**, Python · `84.8k` 行 |
+| [**algo-arena-knowledge**](https://github.com/wohuishuo/algo-arena-knowledge) | `Private` | **算法工程与形式化验证知识库**：组合启发式、稀疏线性/LDPC、Lean 4 证明模板、对抗性 Fuzzing、反例库与 PII 自动脱敏知识沉淀 CLI | Python, Lean 4 |
+| [**bookrealm-platform**](https://github.com/wohuishuo/bookrealm-platform) | `Private` | **Yano / BookRealm 全栈跨端阅读平台**：Wave 1→41 本地全栈基本收口，后端强一致事务/Temporal/PG 18.6 + Android Compose 离线阅读与 11 屏视觉门控 | Kotlin, Java 21, Spring Boot, PostgreSQL 18.6, Temporal · **966k 有效代码**（测试 478k） |
+| [**city-scavenger-godot**](https://github.com/wohuishuo/city-scavenger-godot) / [**cc-video-pipeline**](https://github.com/wohuishuo/cc-video-pipeline) | `Private` | **Roblox→Godot 跨引擎拾荒游戏**（419 项规则迁移、重放存档、帧时间压至 `1.95 ms`）与 **多语言视频自动化工作台**（Whisper/NLLB/DeepSeek/Qwen TTS/FFmpeg + SQLite 租约，231 项恢复测试） | Luau, GDScript, Python, FFmpeg · `256k` 净代码 / `54.6k` 行 |
 
 ---
 
@@ -39,11 +52,13 @@
 
 ### 1. 自主代码演化与大模型评测系统（本科毕设科研 · 私有研究仓）
 - **核心问题**：冻结参数大模型在无在线标准答案的流式代码生成中，普遍面临单题失忆、测试自证串谋、跨题负迁移以及科学计算库沙箱死锁。
-- **工程与方法落地**：构建双智能体角色物理隔离与双库自进化框架（`Evo-Code-Harness` / `FPOE v2.0`），实现只读公共契约剥壳、单题保底交卷（显式标注 `UNRESOLVED`）与硬证据写库双闸门分离、基于单线程 `Zygote + memfd + cgroup v2` 的 139 科学计算库零死锁沙箱、AST 静态传递内联零外依单文件打包、`symtable` 精确作用域去重与 `private_shim` 零断链合并。
-- **实测与形式化验证**：在 `Qwen2.5-Coder-7B-Instruct` 多卡真机集群（A100 / L4 / Blackwell）上按严格 `50:50` 前半在线学习 / 后半冻结评测协议完成 **62 批完结 GPU 实验、累计 `84,630` 条去重轨迹**（覆盖 `MBPP+ / HumanEval+ / BigCodeBench`），在同等或更低 Token 预算下相对直出基线与多篇代表性文献基线取得统计显著提升（Exact McNemar 检验），并配套编写 **零 `sorry` Lean 4 形式化边界定理**与残差光谱断层扫描验证。
+- **从 Arena 1→22 演进到统一算子与进化图谱**：
+  - 工程落地双智能体角色物理隔离与双库自进化框架（`Evo-Code-Harness` / `FPOE v2.0`），实现只读公共契约剥壳、单题保底交卷（显式标注 `UNRESOLVED`）与硬证据写库双闸门分离、单线程 `Zygote + memfd + cgroup v2` 139 库零死锁沙箱、AST 静态传递内联零外依单文件打包、`symtable` 精确作用域去重与 `private_shim` 零断链合并。
+  - 在 `Qwen2.5-Coder-7B-Instruct` 多卡真机集群（A100 / L4 / Blackwell）上历经 **Arena 1 → Arena 22** 连续逆向因果迭代，按严格 `50:50` 前半在线学习 / 后半冻结评测协议完成 **62 批完结 GPU 实验、累计 `84,630` 条去重轨迹**（`MBPP+ / HumanEval+ / BigCodeBench`），在同等或更低 Token 预算下相对基线与多篇代表性文献取得统计显著提升（Exact McNemar 检验）。
+  - 进一步抽象升维至**第一性原理统一算子层（`Evo-Unified`）**：建立六轴正交算子代数（30 个方法同层坐标 + 18,000 组合交互推演器）与 **零 `sorry` Lean 4 形式化边界定理**；并构建完整的**学术进化树 v6（1,625 节点 / 3,511 边）**、**跨谱系关系图（1,300 节点 / 1,816 边，打通 6 大谱系 15/15 组合）**与**全宇宙“问题—解—解的新问题”演化图谱（1,050+ 核心节点 / 224 篇实核文献）**。
 
 ### 2. 算法竞赛、形式化证明与 NPU 长上下文推理优化（2026-12）
-- **UCup 2026 冬季挑战赛（LDPC / 16-QAM 量子启发受限译码）**：在严格满足 $O(N)$ 节点内存、$T \le 50$ 步、$B \le 6$ 轨迹与零硬比特翻转四条赛规的前提下，构建 C++20 运行时 AVX2/FMA 四算子残差闭合求解器（16-QAM Potts 逆几何 → 50 层辛 TAP/Chebyshev → 图拟阵 MRSF+FWHT → 锁弱两阶段 MMT-ISD + Gray-MAP）。实战定位并根治了线上批大小扩张引发的队列饥饿、MMT 7,128× 碰撞爆炸与 ISD 弱列泄漏等 12 类工程陷阱，官方合规榜单达 **第 94 名（`2,324,292`）**；同步编写 **142 份 Lean 4 文件、1,028 条定理（0 `sorry`）** 形式化界定规则权利上限。
+- **UCup 2026 冬季挑战赛（LDPC / 16-QAM 量子启发受限译码）**：围绕不同约束与算法路线开展系统性求解与物理归因——非受限边腔体 BP + 局部搜算法探索最高实测达 **`2,453,920`**（赛中曾长期位居榜单前 4 区间，后按严苛赛规界定为非合规对照并用于量化分解物理鸿沟）；在严格满足 $O(N)$ 节点内存、$T \le 50$ 步、$B \le 6$ 轨迹与零硬比特翻转四条赛规的约束下，构建 C++20 运行时 AVX2/FMA 四算子残差闭合求解器，定位并根治了线上队列饥饿、MMT 7,128× 碰撞爆炸与 ISD 弱列泄漏等 12 类工程陷阱，取得 **`~2,250,000` 级合规成绩**（Wave 3 `2,249,122` / KKT 修复生产版 `~2,256,574`，多分支合规最高 `2,324,292`）。同步编写 **142 份 Lean 4 文件、1,028 条定理（0 `sorry`）** 形式化界定规则权利上限，并输出交互式演化树与递归问题-解法关系图。
 - **昇腾 A3 NPU 推理优化（`Qwen3.6-35B-A3B-w8a8` / `vllm-ascend`）**：面向 20 会话、494 请求、峰值上下文 `208K` 的长上下文多轮负载，修复 MTP 投机解码探测与 ACLGraph 捕获对齐，实机 494/494 请求零错误将端到端耗时由 **`6,036.8 s` 压缩至 `4,933.2 s`**（`GSM8K 90.45%`）；在后续版本中主动审计并剔除 4 项高风险运行时猴子补丁，改以模型加载阶段干净 buffer 补丁确保推理语义与上游严格一致。
 
 ### 3. 多代理软件工程治理框架与大型全栈平台实战（[Foundry](https://github.com/wohuishuo/agentic-engineering-foundry) · [Hyper-Harness](https://github.com/wohuishuo/codex-hyper-harness)）
@@ -68,9 +83,9 @@ Computer Science undergraduate at **Beijing Institute of Technology (BIT)**. My 
 Across projects, I act as the **systems architect, guardrail designer, and final verifier**—translating open-ended problems into explicit contracts, deterministic test/verification harnesses, and reproducible end-to-end benchmarks.
 
 ### Selected Highlights
-- **Autonomous Code Co-Evolution & LLM Evaluation (Undergraduate Thesis · Private)**: Designed a frozen-weight, oracle-free streaming code-evolution platform (`Evo-Code-Harness` / `FPOE v2.0`) featuring read-only public contract extraction, decoupled submission (`Gate-1` with explicit `UNRESOLVED`) vs. memory admission (`Gate-2`), a deadlock-free 139-library `Zygote + memfd + cgroup v2` sandbox, AST transitive single-file bundling, and zero-`sorry` Lean 4 soundness bounds. Evaluated across **62 completed multi-GPU batches (`84,630` deduplicated trajectories)** on `Qwen2.5-Coder-7B-Instruct` (`MBPP+ / HumanEval+ / BigCodeBench`) under strict 50:50 online-learn / frozen-eval locks.
+- **Autonomous Code Co-Evolution, Unified Operator Algebra & Evolution Graphs (Undergraduate Thesis · Private)**: Designed a frozen-weight, oracle-free streaming code-evolution platform (`Evo-Code-Harness` / `FPOE v2.0`) featuring read-only public contract extraction, decoupled submission (`Gate-1` with explicit `UNRESOLVED`) vs. memory admission (`Gate-2`), a deadlock-free 139-library `Zygote + memfd + cgroup v2` sandbox, and AST transitive single-file bundling. Evolved across **Arena 1 → Arena 22** over **62 completed multi-GPU batches (`84,630` deduplicated trajectories)** on `Qwen2.5-Coder-7B-Instruct` (`MBPP+ / HumanEval+ / BigCodeBench`), then unified into a 6-axis orthogonal operator algebra (`Evo-Unified`, 30 aligned methods, zero-`sorry` Lean 4 soundness bounds) alongside an **Academic Evolution Tree v6 (`1,625` nodes / `3,511` edges)**, a **Cross-Lineage Graph (`1,300` nodes / `1,816` edges, 15/15 lineage pairs)**, and a **Universal Problem-Solution Atlas (`1,050+` nodes / 224 verified citations)**.
 - **Competitive Optimization, Formal Verification & NPU Inference (2026-12)**:
-  - *UCup 2026 Winter LDPC/16-QAM Challenge*: Built a strictly compliant C++20 AVX2/FMA 4-operator solver under $O(N)$ node-memory and zero-bit-flip constraints (resolving 12 documented failure traps including live queue starvation and MMT collision blowups), achieving **Rank #94 (`2,324,292`)** on the official compliant leaderboard alongside **142 Lean 4 files (`1,028` theorems, `0 sorry`)** formalizing contest rights ceilings.
+  - *UCup 2026 Winter LDPC/16-QAM Challenge*: Evaluated distinct algorithmic regimes under clear compliance boundaries—an unconstrained cavity-BP + local-search exploration reached **`2,453,920`** (holding top-4 territory during the contest before being separated as a non-compliant physical baseline), while a strictly compliant C++20 AVX2/FMA 4-operator solver adhering to $O(N)$ node-memory and zero-bit-flip rules (resolving 12 documented failure traps) achieved **`~2,250,000`-class compliant scores** (`2,249,122` Wave 3 / `~2,256,574` Wave 3B, up to `2,324,292` across compliant branches), accompanied by **142 Lean 4 files (`1,028` theorems, `0 sorry`)** and an interactive evolution-tree workbench.
   - *Ascend A3 NPU Long-Context Inference (`Qwen3.6-35B-A3B`)*: Tuned `vllm-ascend` MTP speculative decoding and KV/Mamba cache alignment, cutting 20-session / 494-request (`208K` peak context) wall time from **`6,036.8 s` to `4,933.2 s`** with 0 errors and **`90.45%` GSM8K**, then audited and removed 4 risky runtime monkey-patches in favor of a clean load-time buffer patch.
 - **Multi-Agent Engineering Infrastructure & Full-Stack Delivery ([Foundry](https://github.com/wohuishuo/agentic-engineering-foundry) · [Hyper-Harness](https://github.com/wohuishuo/codex-hyper-harness))**: Open-sourced two MIT orchestration frameworks (single-authority Beads/OpenSpec governance, adaptive AIMD concurrency with single-locked local builds/emulators, $O(k\log N)$ speculative merge bisect, static architecture fitness guards `F-01..F-06`, zero-token Tier-0 supervision, and SHA-256 anti-tamper guards). Proven on a cross-platform reading platform (`966k` measured LOC across Kotlin/Compose, Java 21/Spring Boot, PostgreSQL 18.6, and Temporal—nearly half of it tests), closing **7,772 JVM unit tests, 96 emulator suites, 29 PostgreSQL integration suites**, and an 11-screen visual gate (`4,900 ms → 2,866 ms` cold start).
 - **Lean Open-Source Engineering, Games & Hardware**:
