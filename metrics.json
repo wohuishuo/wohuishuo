@@ -1,60 +1,103 @@
 {
-  "date": "2026-11-25",
-  "repos": {
-    "user-center-team-project": {
-      "head": "e978a4eb2e3e57c3fd4adf30b7674822a69ed9b6",
-      "commits": 27,
-      "files": 45,
-      "lines": 2182,
-      "languages": {
-        "java": 922,
-        "sql": 39,
-        "js": 15,
-        "tsx": 367,
-        "html": 658,
-        "ts": 131,
-        "css": 50
-      }
+  "measured_at": "2026-12-11",
+  "scope": "public non-fork repositories owned by wohuishuo (excluding caches, dependencies, build artifacts, and docs)",
+  "public_repositories": [
+    {
+      "name": "tide-archive-godot",
+      "url": "https://github.com/wohuishuo/tide-archive-godot",
+      "pushed_at": "2026-11-30",
+      "src_lines": 21739,
+      "test_lines": 6201,
+      "total_code_lines": 27940,
+      "code_files": 80,
+      "primary_language": "GDScript"
     },
-    "xingluo": {
-      "head": "d7414b35cc4f6dc11c4b65e180d39cb79ca1fa6b",
-      "commits": 3,
-      "files": 22,
-      "lines": 1475,
-      "languages": {
-        "java": 1475
-      }
+    {
+      "name": "xingluo",
+      "url": "https://github.com/wohuishuo/xingluo",
+      "pushed_at": "2026-12-02",
+      "src_lines": 21770,
+      "test_lines": 3213,
+      "total_code_lines": 24983,
+      "code_files": 89,
+      "primary_language": "Java"
     },
-    "br-ai-service": {
-      "head": "8a452cf2d357efb97d7d200d094e3a17fec81190",
-      "commits": 7,
-      "files": 13,
-      "lines": 518,
-      "languages": {
-        "java": 518
-      }
+    {
+      "name": "mips-cpu-lab",
+      "url": "https://github.com/wohuishuo/mips-cpu-lab",
+      "pushed_at": "2026-11-29",
+      "src_lines": 4542,
+      "test_lines": 3842,
+      "total_code_lines": 8384,
+      "code_files": 88,
+      "primary_language": "SystemVerilog/Verilog/Python"
     },
-    "br-reader-app": {
-      "head": "f98fed29e204237e57a7fecf0c5bbd2f371c230e",
-      "commits": 24,
-      "files": 30,
-      "lines": 3323,
-      "languages": {
-        "kt": 3301,
-        "kts": 22
-      }
+    {
+      "name": "spring-android-reading-demo",
+      "url": "https://github.com/wohuishuo/spring-android-reading-demo",
+      "pushed_at": "2026-11-29",
+      "src_lines": 7419,
+      "test_lines": 725,
+      "total_code_lines": 8144,
+      "code_files": 141,
+      "primary_language": "Kotlin/Java"
     },
-    "book-realm": {
-      "head": "882f86ea3f7170a305c09eb776c112100feb57e2",
-      "commits": 87,
-      "files": 5,
-      "lines": 184,
-      "languages": {
-        "kt": 72,
-        "sql": 2,
-        "css": 101,
-        "ts": 9
-      }
+    {
+      "name": "personal-proxy-setup",
+      "url": "https://github.com/wohuishuo/personal-proxy-setup",
+      "pushed_at": "2026-11-27",
+      "src_lines": 5039,
+      "test_lines": 913,
+      "total_code_lines": 5952,
+      "code_files": 87,
+      "primary_language": "Python"
+    },
+    {
+      "name": "agentic-engineering-foundry",
+      "url": "https://github.com/wohuishuo/agentic-engineering-foundry",
+      "pushed_at": "2026-11-29",
+      "src_lines": 2156,
+      "test_lines": 357,
+      "total_code_lines": 2513,
+      "code_files": 15,
+      "primary_language": "Python"
+    },
+    {
+      "name": "user-center-team-project",
+      "url": "https://github.com/wohuishuo/user-center-team-project",
+      "pushed_at": "2026-11-29",
+      "src_lines": 2045,
+      "test_lines": 160,
+      "total_code_lines": 2205,
+      "code_files": 56,
+      "primary_language": "Java/TypeScript"
+    },
+    {
+      "name": "codex-hyper-harness",
+      "url": "https://github.com/wohuishuo/codex-hyper-harness",
+      "pushed_at": "2026-11-29",
+      "src_lines": 1211,
+      "test_lines": 145,
+      "total_code_lines": 1356,
+      "code_files": 14,
+      "primary_language": "Python"
     }
-  }
+  ],
+  "totals": {
+    "src_lines": 65921,
+    "test_lines": 15556,
+    "total_code_lines": 81477,
+    "code_files": 570
+  },
+  "external_merged_prs": [
+    {
+      "repo": "hanzoai/python-sdk",
+      "pr": 61,
+      "url": "https://github.com/hanzoai/python-sdk/pull/61",
+      "merged_at": "2026-11-29T20:22:39Z",
+      "additions": 1560,
+      "deletions": 74,
+      "changed_files": 13
+    }
+  ]
 }
